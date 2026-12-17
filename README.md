@@ -1,101 +1,143 @@
-# Sunny
+<p align="center">
+  <img src="resources/icons/app.svg" width="140" alt="Sunny logo: a smiling sun">
+</p>
 
-Sunny is a Nintendo DS emulator for Windows. Its desktop interface follows the layout and
-workflow of the Azahar 3DS emulator: a game list home screen, File / Emulation / View / Tools / Help
-menus, a Configure dialog with a category list on the left, and a status bar showing speed, FPS and
-frame time.
+<h1 align="center">Sunny ☀️</h1>
 
-Emulation is done by [melonDS](https://melonds.kuribo64.net/) 1.1, which Sunny uses as a library.
-Sunny adds the Qt 6 frontend around it: speed limit and turbo, save-state slots, the game list,
-controller mapping and screen layouts.
+<p align="center">
+  <b>A Nintendo DS emulator for Windows, with the interface I actually wanted.</b><br>
+  melonDS under the hood. Azahar vibes on top.
+</p>
 
-> **You must dump your own games.** Sunny includes no games, BIOS or firmware files. melonDS's
-> built-in FreeBIOS and generated firmware can boot games without BIOS dumps.
+---
 
-## Building (MSYS2 UCRT64)
+## Why this exists
 
-1. Install [MSYS2](https://www.msys2.org/) (`winget install MSYS2.MSYS2`), then open the **UCRT64** shell.
-2. Install the toolchain and libraries:
+I wanted to replay **Pokémon Platinum**. Simple enough, right?
 
-   ```sh
-   pacman -S --needed mingw-w64-ucrt-x86_64-{toolchain,cmake,ninja,SDL2,libarchive,enet,zstd,faad2,qt6-base,qt6-svg,qt6-tools,qt6-multimedia}
-   ```
+I play 3DS games on [Azahar](https://azahar-emu.org/) and honestly its interface is great.
+Open it and your games are just *there*, with icons in a clean list. Controls are click a
+button, press a key, done. Speed limit and turbo are one hotkey away, and the status bar tells
+you exactly how fast things are running.
 
-3. Clone with the melonDS submodule and build:
+Then I went to play DS games on [melonDS](https://melonds.kuribo64.net/). Its emulation is
+**excellent**. It's accurate, fast, and runs Platinum beautifully. But the interface never
+clicked for me. It didn't feel like Azahar, and once you're used to Azahar, everything else feels
+a bit off.
 
-   ```sh
-   git clone --recursive <repo-url> sunny
-   cd sunny
-   cmake -G Ninja -B build -DCMAKE_BUILD_TYPE=Release
-   cmake --build build
-   ```
+So I did the obvious (slightly unhinged) thing: **I kept melonDS's engine and built my own
+Azahar-style app around it.**
 
-4. Run `build/Sunny.exe`. You can also pass a ROM path: `Sunny.exe "C:\Games\game.nds"`.
+That's Sunny. All the DS emulation is melonDS doing what it does best. Everything you see and click
+is new: the game list, the menus, the controls screen, the layouts and the speed tools.
 
-Run the unit tests with `ctest --test-dir build`.
+## What you get
 
-## Adding games
+**⚡ Speed, first and foremost**
+- Speed limit you can set to any percentage, and **Ctrl+Z** to uncap it entirely
+- **Turbo** on Tab, hold or toggle, at whatever speed you like (default 400%). Grinding the
+  Elite Four just got a lot shorter.
+- **10 save-state slots** plus a quick slot, each showing when you saved it
+- Azahar-style status bar: `Speed: 100%  ·  Game: 60 FPS  ·  Frame: 16.7 ms`
 
-- Double-click the "add a new folder" placeholder in the game list (or right-click the list) and
-  choose a folder containing your `.nds`, `.zip` or `.7z` dumps. The folder is scanned in the
-  background and watched for changes.
-- Or use **File > Load File...** (Ctrl+O), pick from **File > Recent Files**, or drag a ROM onto
-  the window.
+**📚 A game list that feels like home**
+- Add a folder and your games appear with their **real icons and titles**, read straight from the ROMs
+- Filter bar, play-time tracking, recent files and right-click menus
+- Works with `.nds`, `.zip` and `.7z`
 
-Battery saves (`.sav`) are kept next to the ROM by default; you can change this in
-**Emulation > Configure... > General**. Save states, screenshots and settings live in
-`%APPDATA%\Sunny` (**File > Open Sunny Folder**). If a folder named `user` exists next to
-`Sunny.exe`, Sunny runs in portable mode and stores everything there instead.
+**🎮 Controls the Azahar way**
+- Click a button, press a key (or a gamepad button), done
+- Multiple profiles, full gamepad support, and the left stick can drive the D-pad
+- A Hotkeys tab to rebind everything
+
+**🖥️ Screen layouts**
+- Default (stacked), Single Screen, Large Screen and Side by Side
+- Swap screens (F9), cycle layouts (F10), rotate, fullscreen (F11)
+- Touch input lands in the right spot whichever layout you're in
+
+> **Bring your own games.** Sunny ships with no games, BIOS or firmware. Dump your own cartridges.
+> melonDS's built-in FreeBIOS means you don't need BIOS files to boot.
+
+## Getting started
+
+1. Open **Sunny.exe**.
+2. Double-click the big **"add a new folder"** area and point it at your ROMs.
+3. Double-click a game. That's it.
+
+You can also drag a ROM onto the window or use **File > Load File…** (Ctrl+O).
+
+In-game saves (`.sav`) live next to your ROM by default. Save states, screenshots and settings
+live in `%APPDATA%\Sunny` (**File > Open Sunny Folder**). Want it portable? Make a folder called
+`user` next to `Sunny.exe` and Sunny will keep everything in there instead.
 
 ## Default controls
 
 | DS button | Key         |
 |-----------|-------------|
 | D-pad     | Arrow keys  |
-| A         | X           |
-| B         | Z           |
-| X         | S           |
-| Y         | A           |
-| L         | Q           |
-| R         | W           |
+| A / B     | X / Z       |
+| X / Y     | S / A       |
+| L / R     | Q / W       |
 | Start     | Enter       |
 | Select    | Right Shift |
-| Touch     | Left mouse button on the bottom screen |
-
-Gamepads are supported through SDL2. Remap everything in **Emulation > Configure... > Controls**.
+| Touch     | Left-click on the bottom screen |
 
 ## Default hotkeys
 
-| Action                         | Key              |
-|--------------------------------|------------------|
-| Load File                      | Ctrl+O           |
-| Pause / Continue               | F4               |
-| Stop                           | F5               |
-| Restart                        | F6               |
-| Limit Speed (toggle)           | Ctrl+Z           |
-| Turbo (hold, or toggle)        | Tab              |
-| Quick Save / Quick Load        | Ctrl+C / Ctrl+V  |
-| Save / Load selected slot      | F1 / F2          |
-| Next / previous slot           | F3 / Shift+F3    |
-| Select slot 1-10               | Ctrl+Shift+1 ... Ctrl+Shift+0 |
-| Swap Screens                   | F9               |
-| Toggle Screen Layout           | F10              |
-| Fullscreen                     | F11              |
-| Exit Fullscreen                | Esc              |
-| Show Filter Bar                | Ctrl+F           |
-| Capture Screenshot             | Ctrl+P           |
-| Configure                      | Ctrl+,           |
+| Action                    | Key                     |
+|---------------------------|-------------------------|
+| Limit Speed (toggle)      | Ctrl+Z                  |
+| Turbo (hold or toggle)    | Tab                     |
+| Quick Save / Quick Load   | Ctrl+C / Ctrl+V         |
+| Save / Load selected slot | F1 / F2                 |
+| Next / previous slot      | F3 / Shift+F3           |
+| Select slot 1–10          | Ctrl+Shift+1 … 0        |
+| Pause / Stop / Restart    | F4 / F5 / F6            |
+| Swap Screens              | F9                      |
+| Cycle Screen Layout       | F10                     |
+| Fullscreen / Exit         | F11 / Esc               |
+| Load File                 | Ctrl+O                  |
+| Filter Bar                | Ctrl+F                  |
+| Screenshot                | Ctrl+P                  |
+| Configure                 | Ctrl+,                  |
 
-Rebind hotkeys in **Emulation > Configure... > Hotkeys**.
+Everything is rebindable under **Emulation > Configure…**.
 
-## Credits
+## Building it yourself
 
-- [melonDS](https://github.com/melonDS-emu/melonDS) by Arisotura and contributors: the DS emulation core.
-- [Azahar](https://azahar-emu.org/): Sunny's interface layout and workflow follow it. No Azahar
-  code, name or artwork is used.
+You'll need [MSYS2](https://www.msys2.org/) (`winget install MSYS2.MSYS2`). Open the **UCRT64** shell and run:
+
+```sh
+pacman -S --needed mingw-w64-ucrt-x86_64-{toolchain,cmake,ninja,SDL2,libarchive,enet,zstd,faad2,qt6-base,qt6-svg,qt6-tools}
+
+git clone --recursive https://github.com/SathwikChiluveru/sunny.git
+cd sunny
+cmake -G Ninja -B build -DCMAKE_BUILD_TYPE=Release
+cmake --build build
+ctest --test-dir build   # optional: run the tests
+```
+
+`build/Sunny.exe` only runs from inside the MSYS2 shell. To get a standalone folder you can
+double-click, run `windeployqt6` on it and copy the MSYS2 DLLs it needs alongside.
+
+## Under the hood
+
+- **Engine:** [melonDS](https://github.com/melonDS-emu/melonDS) 1.1, linked as a library (git
+  submodule), with the JIT on and the threaded software renderer
+- **App:** C++20 and Qt 6 Widgets, with SDL2 for gamepads and audio and libarchive for zipped ROMs
+- **Tests:** QtTest suites cover layouts and touch mapping, frame pacing, ROM header parsing,
+  bindings and save-state paths
+
+## Credits & thanks
+
+- **[melonDS](https://github.com/melonDS-emu/melonDS)** by Arisotura and contributors. Sunny
+  would be nothing without it. Every frame you see is melonDS's work. Go star it.
+- **[Azahar](https://azahar-emu.org/)** for setting the bar on what an emulator interface should
+  feel like. Sunny copies its *layout and workflow*. No Azahar code, name or artwork is used.
 - Qt, SDL2 and libarchive.
 
 ## License
 
-Sunny is licensed under the GNU General Public License v3.0 or later. See [LICENSE](LICENSE).
-"Nintendo DS" is a trademark of Nintendo; this project is not affiliated with Nintendo.
+GPL-3.0-or-later, same family as melonDS. See [LICENSE](LICENSE).
+"Nintendo DS" and "Pokémon" are trademarks of Nintendo. Sunny is a fan project and is not
+affiliated with Nintendo, melonDS or Azahar.
